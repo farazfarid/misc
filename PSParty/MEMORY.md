@@ -40,3 +40,33 @@ not even the SDK download could be tried.
 **Ideas for later:** a native friends/presence list in the menu (who's
 online, who's in a party) via the unofficial PSN API with an npsso token;
 launch at login; running headless with scrcpy for a cleaner window.
+
+## 2026-10-26 — First run on a real Mac (macOS 27, Apple Silicon)
+
+Built and run on the user's Mac. `swift build` was clean (no errors or
+warnings). Verified:
+
+- Emulator 36.5 has `-allow-host-audio`; `adb emu avd hostmicon` returns OK.
+- Setup now reuses Android Studio's SDK when it already has the API 34
+  Play Store image (this Mac had it), and writes the AVD by hand, so
+  `avdmanager`/`pixel_6` is no longer needed. Script must stay executable
+  in git (was 644).
+- Boot via the menu works: first cold boot ~55 s, quick boot ~12 s; menu
+  shows "Party läuft · Mikro an"; quitting the app stops the emulator
+  (it takes ~15 s to save its snapshot).
+
+Fixed:
+
+- Second boot sometimes stuck at `adb: device unauthorized`: adb server
+  now starts before the emulator, plus one server restart on
+  `unauthorized`.
+- Play Store opened right after the first boot showed "Couldn't sign in"
+  (Play services not ready). Now waits until 20 s after boot.
+- Starting the party waited for the macOS mic prompt (asked again after
+  every rebuild, because ad-hoc signing changes the code hash). Boot now
+  starts right away and the prompt runs in parallel.
+
+**Still open (needs the user):** Google sign-in in the emulator, install
+the PlayStation App, PSN login, then check that party voice works and the
+others can hear the Mac mic. The two big risks from the first entry
+(mic routing, Sony blocking emulators) are still unconfirmed.

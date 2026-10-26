@@ -52,7 +52,9 @@ Beim ersten Start ist die App noch nicht eingerichtet:
 1. Menüleiste → Controller-Symbol → **Einrichtung starten…**. Es öffnet
    sich ein Terminal, das Java, die Android-Kommandozeilentools, den
    Emulator und ein Android-14-Image mit Play Store installiert. Die
-   Google-Lizenzen musst du dort selbst mit `y` bestätigen.
+   Google-Lizenzen musst du dort selbst mit `y` bestätigen. Ist Android
+   Studio schon da und hat das Android-14-Image mit Play Store, nutzt die
+   Einrichtung dessen SDK und lädt nichts herunter.
 2. **Party starten**. Beim ersten Start meldet sich macOS wegen des
    Mikrofons, bitte erlauben.
 3. Im Android-Fenster mit deinem Google-Konto im Play Store anmelden und

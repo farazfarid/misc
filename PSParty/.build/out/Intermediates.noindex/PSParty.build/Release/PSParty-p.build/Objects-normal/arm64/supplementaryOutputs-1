@@ -1,0 +1,11 @@
+{
+  "/Users/faraz/Documents/Builds/misc/PSParty/Sources/PSParty/AppDelegate.swift" : {
+    "abi-baseline-json" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/PSParty.abi.json",
+    "const-values" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/PSParty-primary.swiftconstvalues",
+    "dependencies" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/PSParty-primary.d",
+    "diagnostics" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/PSParty-primary.dia",
+    "swiftdoc" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/PSParty.swiftdoc",
+    "swiftmodule" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/PSParty.swiftmodule",
+    "swiftsourceinfo" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/PSParty.swiftsourceinfo"
+  }
+}

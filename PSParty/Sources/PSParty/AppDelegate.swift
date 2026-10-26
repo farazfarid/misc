@@ -106,14 +106,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // MARK: - Actions
 
     @objc private func startParty() {
-        // Ask for the mic up front: the emulator is our child process, so macOS
+        // Boot right away; Android takes a minute anyway. The mic prompt runs
+        // alongside because the emulator is our child process, so macOS
         // attributes its microphone use to PS Party.
+        emulator.startParty()
         AVCaptureDevice.requestAccess(for: .audio) { granted in
             DispatchQueue.main.async {
                 if !granted && self.emulator.micEnabled {
                     self.showError("Kein Mikrofonzugriff. Erlaube ihn unter Systemeinstellungen > Datenschutz & Sicherheit > Mikrofon, sonst hört dich die Party nicht.")
                 }
-                self.emulator.startParty()
             }
         }
     }

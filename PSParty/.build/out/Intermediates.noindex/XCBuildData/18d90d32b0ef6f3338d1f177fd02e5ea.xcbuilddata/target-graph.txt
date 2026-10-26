@@ -1,0 +1,4 @@
+Target dependency graph (2 targets)
+Target 'AllExcludingTests' in project 'Aggregate'
+➜ Explicit dependency on target 'PSParty-product' in project 'PSParty'
+Target 'PSParty-product' in project 'PSParty' (no dependencies)

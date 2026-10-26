@@ -1,0 +1,36 @@
+{
+  "" : {
+    "const-values" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/PSParty-primary.swiftconstvalues",
+    "dependencies" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/PSParty-primary.d",
+    "diagnostics" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/PSParty-primary.dia",
+    "emit-module-dependencies" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/PSParty-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/PSParty-primary-emit-module.dia",
+    "pch" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/PSParty-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/PSParty-primary.swiftdeps"
+  },
+  "/Users/faraz/Documents/Builds/misc/PSParty/Sources/PSParty/AppDelegate.swift" : {
+    "index-unit-output-path" : "/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/AppDelegate.o",
+    "llvm-bc" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/AppDelegate.bc",
+    "object" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/AppDelegate.o"
+  },
+  "/Users/faraz/Documents/Builds/misc/PSParty/Sources/PSParty/EmulatorController.swift" : {
+    "index-unit-output-path" : "/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/EmulatorController.o",
+    "llvm-bc" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/EmulatorController.bc",
+    "object" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/EmulatorController.o"
+  },
+  "/Users/faraz/Documents/Builds/misc/PSParty/Sources/PSParty/Paths.swift" : {
+    "index-unit-output-path" : "/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/Paths.o",
+    "llvm-bc" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/Paths.bc",
+    "object" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/Paths.o"
+  },
+  "/Users/faraz/Documents/Builds/misc/PSParty/Sources/PSParty/Shell.swift" : {
+    "index-unit-output-path" : "/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/Shell.o",
+    "llvm-bc" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/Shell.bc",
+    "object" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/Shell.o"
+  },
+  "/Users/faraz/Documents/Builds/misc/PSParty/Sources/PSParty/main.swift" : {
+    "index-unit-output-path" : "/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/main.o",
+    "llvm-bc" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/main.bc",
+    "object" : "/Users/faraz/Documents/Builds/misc/PSParty/.build/out/Intermediates.noindex/PSParty.build/Release/PSParty-p.build/Objects-normal/arm64/main.o"
+  }
+}

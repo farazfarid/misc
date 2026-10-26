@@ -19,6 +19,7 @@ final class EmulatorController {
     private static let consolePort = 5580
     private static let serial = "emulator-\(consolePort)"
     private static let bootTimeout: TimeInterval = 240
+    private static let playServicesGrace: TimeInterval = 20
 
     var onStateChange: ((State) -> Void)?
 
@@ -44,6 +45,8 @@ final class EmulatorController {
     private let queue = DispatchQueue(label: "PSParty.emulator")
     private var emulatorProcess: Process?
     private var openAppAfterBoot = false
+    private var bootCompletedAt: Date?
+    private var adbRestarted = false
 
     init() {
         refreshState()
@@ -85,6 +88,7 @@ final class EmulatorController {
                 process.terminate()
             }
             self.emulatorProcess = nil
+            self.bootCompletedAt = nil
             self.state = Paths.isRuntimeInstalled ? .stopped : .notInstalled
         }
     }
@@ -124,6 +128,11 @@ final class EmulatorController {
             arguments.append("-allow-host-audio")
         }
 
+        // The emulator hands adb's host key to Android at boot, so the adb
+        // server (which creates that key on first run) must be up before it.
+        Shell.run(Paths.adb, ["start-server"])
+        adbRestarted = false
+
         let process = Process()
         process.executableURL = Paths.emulator
         process.arguments = arguments
@@ -150,11 +159,6 @@ final class EmulatorController {
         }
         emulatorProcess = process
 
-        waitForBoot()
-    }
-
-    private func waitForBoot() {
-        Shell.run(Paths.adb, ["start-server"])
         pollBoot(deadline: Date().addingTimeInterval(Self.bootTimeout))
     }
 
@@ -164,13 +168,22 @@ final class EmulatorController {
         // The process may have died or been stopped since the last check.
         guard state == .booting else { return }
 
-        if isBooted() {
+        let check = Shell.run(Paths.adb, ["-s", Self.serial, "shell", "getprop", "sys.boot_completed"])
+        if check.succeeded && check.output == "1" {
             state = .running
+            bootCompletedAt = Date()
             applyMicSetting()
             if openAppAfterBoot {
                 openAppAfterBoot = false
                 openPlayStationApp()
             }
+        } else if check.output.contains("unauthorized") && !adbRestarted {
+            // Seen on a second boot: the running adb server holds a different
+            // key than Android was given. A fresh server picks up the right one.
+            adbRestarted = true
+            Shell.run(Paths.adb, ["kill-server"])
+            Shell.run(Paths.adb, ["start-server"])
+            queue.asyncAfter(deadline: .now() + 2) { self.pollBoot(deadline: deadline) }
         } else if Date() >= deadline {
             state = .failed("Android ist nach \(Int(Self.bootTimeout)) Sekunden nicht hochgefahren.")
         } else {
@@ -200,11 +213,18 @@ final class EmulatorController {
                 "-c", "android.intent.category.LAUNCHER", "1",
             ])
         } else {
-            Shell.run(Paths.adb, [
-                "-s", Self.serial, "shell", "am", "start",
-                "-a", "android.intent.action.VIEW",
-                "-d", "market://details?id=\(Self.psAppPackage)",
-            ])
+            // Right after a fresh boot Play services is still starting, and the
+            // store then shows "Couldn't sign in" instead of the Google login.
+            let sinceBoot = bootCompletedAt.map { Date().timeIntervalSince($0) } ?? .infinity
+            let wait = max(0, Self.playServicesGrace - sinceBoot)
+            queue.asyncAfter(deadline: .now() + wait) {
+                guard self.state == .running else { return }
+                Shell.run(Paths.adb, [
+                    "-s", Self.serial, "shell", "am", "start",
+                    "-a", "android.intent.action.VIEW",
+                    "-d", "market://details?id=\(Self.psAppPackage)",
+                ])
+            }
         }
         DispatchQueue.main.async { self.showEmulatorWindow() }
     }

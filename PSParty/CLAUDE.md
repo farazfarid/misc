@@ -13,24 +13,29 @@ that first.
   macOS 13+. Same layout as `../TheftAlert` but nothing is shared.
 - `Scripts/make_app_bundle.sh` builds the `.app` and copies
   `Scripts/setup_runtime.sh` into `Contents/Resources`.
-- `Scripts/setup_runtime.sh` is the one-time installer. It uses Homebrew
-  (`openjdk@17`, cask `android-commandlinetools`) and then Google's own
-  `sdkmanager`/`avdmanager`, so we never parse Google's repository XML
-  ourselves. Runs in Terminal so the user sees progress and accepts the
-  SDK licenses themselves.
-- Everything lives in `~/Library/Application Support/PSParty/{sdk,avd}`,
-  isolated from any Android Studio install via `ANDROID_SDK_ROOT` and
-  `ANDROID_AVD_HOME`. Paths in `Paths.swift` must match the script.
+- `Scripts/setup_runtime.sh` is the one-time installer. If Android
+  Studio's SDK (`~/Library/Android/sdk`) already has emulator, adb and the
+  API 34 Play Store image, `sdk` becomes a symlink to it and nothing is
+  downloaded. Otherwise it uses Homebrew (`openjdk@17`, cask
+  `android-commandlinetools`) and Google's own `sdkmanager`, in Terminal so
+  the user accepts the SDK licenses themselves. The AVD (`PSParty.ini` +
+  `config.ini`) is written by hand, not with `avdmanager`.
+- Everything lives in `~/Library/Application Support/PSParty/{sdk,avd}`;
+  the AVD stays separate from Android Studio's via `ANDROID_AVD_HOME`.
+  Paths in `Paths.swift` must match the script.
 
 ## Architecture
 
 - `AppDelegate.swift`: status item and menu (rebuilt in `menuNeedsUpdate`),
-  mic permission request before booting, opens the setup script in Terminal.
+  mic permission request alongside booting, opens the setup script in Terminal.
 - `EmulatorController.swift`: state machine (notInstalled/stopped/booting/
   running/failed). All adb/emulator calls run on one serial queue; boot
   polling re-schedules with `asyncAfter` so it never blocks that queue.
   Uses a fixed console port 5580 (serial `emulator-5580`) so it never
-  touches the user's other emulators.
+  touches the user's other emulators. The adb server is started before the
+  emulator (it hands adb's key to Android at boot); if adb still reports
+  `unauthorized`, the server is restarted once. The Play Store page waits
+  until 20 s after boot, otherwise it shows "Couldn't sign in".
 - `Shell.swift`: blocking process runner, background queue only.
 - `Paths.swift`: install locations and env vars.
 
