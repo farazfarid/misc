@@ -38,7 +38,6 @@ folder is self-contained:
   your locked Mac and sounds a siren if it's tampered with, unless a
   paired iPhone is nearby. Swift Package, AppKit-based, unbuilt/untested
   (built without macOS access). See `TheftAlert/CLAUDE.md`.
-- `PSParty/` — macOS menu-bar app "PS Party": keeps Mac.apk (private fork
-  with PlayStation fixes), Aurora Store and the Android PlayStation App up
-  to date, then opens the PS App natively for party voice chat without a
-  console. Swift Package, AppKit, built and running. See `PSParty/CLAUDE.md`.
+- `PSParty` — MOVED 2026-10-28 to its own private repo
+  `farazfarid/PSParty` (local checkout `~/Documents/Builds/PSParty`), with
+  its history. Menu-bar app for PlayStation party voice chat via Mac.apk.
