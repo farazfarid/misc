@@ -14,7 +14,6 @@ enum Shell {
         let process = Process()
         process.executableURL = executable
         process.arguments = arguments
-        process.environment = Paths.androidEnvironment
 
         let pipe = Pipe()
         process.standardOutput = pipe

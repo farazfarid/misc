@@ -1,48 +1,48 @@
 # PSParty
 
-macOS menu-bar app that lets you join PlayStation party voice chat on a
-Mac without a console, by booting a private Google Android emulator with a
-Play Store image and launching the official Android PlayStation App
-(`com.scee.psxandroid`) inside it. User-facing docs (German, the user's
-language) are in `README.md`, including the "risks to verify" list, read
-that first.
+macOS menu-bar app ("PS Party") that keeps Mac.apk, Aurora Store and the
+Android PlayStation App (`com.scee.psxandroid`) up to date and then opens
+the PS App, which runs natively on Mac.apk. User-facing docs (German, the
+user's language) are in `README.md`.
+
+Until 2026-10-27 this app booted Google's Android emulator instead; that
+code was removed (git history has it, commit 56f5200).
 
 ## Stack
 
 - Swift Package Manager, one executable target, AppKit only (no SwiftUI),
-  macOS 13+. Same layout as `../TheftAlert` but nothing is shared.
-- `Scripts/make_app_bundle.sh` builds the `.app` and copies
-  `Scripts/setup_runtime.sh` into `Contents/Resources`.
-- `Scripts/setup_runtime.sh` is the one-time installer. If Android
-  Studio's SDK (`~/Library/Android/sdk`) already has emulator, adb and the
-  API 34 Play Store image, `sdk` becomes a symlink to it and nothing is
-  downloaded. Otherwise it uses Homebrew (`openjdk@17`, cask
-  `android-commandlinetools`) and Google's own `sdkmanager`, in Terminal so
-  the user accepts the SDK licenses themselves. The AVD (`PSParty.ini` +
-  `config.ini`) is written by hand, not with `avdmanager`.
-- Everything lives in `~/Library/Application Support/PSParty/{sdk,avd}`;
-  the AVD stays separate from Android Studio's via `ANDROID_AVD_HOME`.
-  Paths in `Paths.swift` must match the script.
+  macOS 13+. LSUIElement (menu bar only).
+- `Scripts/make_app_bundle.sh [--install]` builds `dist/PS Party.app`
+  (ad-hoc signed) and with `--install` replaces `/Applications/PS Party.app`.
+- Depends on a Mac.apk build with the PlayStation fixes, from the private
+  fork `farazfarid/Mac.apk-PSParty` (`~/Documents/Builds/Mac.apk`).
 
 ## Architecture
 
-- `AppDelegate.swift`: status item and menu (rebuilt in `menuNeedsUpdate`),
-  mic permission request alongside booting, opens the setup script in Terminal.
-- `EmulatorController.swift`: state machine (notInstalled/stopped/booting/
-  running/failed). All adb/emulator calls run on one serial queue; boot
-  polling re-schedules with `asyncAfter` so it never blocks that queue.
-  Uses a fixed console port 5580 (serial `emulator-5580`) so it never
-  touches the user's other emulators. The adb server is started before the
-  emulator (it hands adb's key to Android at boot); if adb still reports
-  `unauthorized`, the server is restarted once. The Play Store page waits
-  until 20 s after boot, otherwise it shows "Couldn't sign in".
-- `Shell.swift`: blocking process runner, background queue only.
-- `Paths.swift`: install locations and env vars.
+- `AppDelegate.swift`: status item, menu, the start sequence (Mac.apk →
+  Aurora → PS App update, then open the PS App).
+- `Updates.swift`:
+  - `MacApkUpdate` shells out to the fork's `scripts/psparty_autoupdate.sh`
+    in its own checkout `~/Library/Application Support/Mac.apk-PSParty/src`
+    (`--check` first, a real run only when something is new).
+  - `PSAppUpdate` reads the current version from the Google Play page
+    (`[[["x.y.z"]]`).
+  - `AuroraUpdate` uses the F-Droid API, verifies the APK's SHA-256 against
+    F-Droid's `index-v2.json`, installs with `macapk-installhelper`.
+- `MacApk.swift`: reads Mac.apk's registry
+  (`~/Library/Application Support/Mac.apk/installed_apps.json`) for
+  installed versions and bundle paths; running detection via `pgrep`.
+- `Notifier.swift`: UNUserNotificationCenter, click actions.
 
 ## Things that must stay true
 
-- `NSMicrophoneUsageDescription` in `Info.plist` is required: the emulator
-  is our child process, so macOS charges its mic use to us. Without it the
-  mic is silently denied or the app is killed.
-- Don't add App Sandbox: we spawn external binaries from Application Support.
+- Detect running Mac.apk apps with the process list, not NSWorkspace: the
+  per-app stub execs the runtime, so LaunchServices lists the app with
+  pid -1 and posts no reliable launch/terminate notifications.
+- A PS App update can't be fully silent: only Aurora can fetch the APK from
+  Play, and Mac.apk demands Touch ID for every store install (by design).
+  PS Party opens Aurora and waits (registry poll, 20 min) for the install.
+- Never install over a running Mac.apk app (the install kills them all,
+  which would drop a party). The update script already defers.
+- Don't add App Sandbox: we run the update script and the install helper.
 - UI strings are German.

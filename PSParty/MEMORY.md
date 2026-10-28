@@ -70,3 +70,78 @@ Fixed:
 the PlayStation App, PSN login, then check that party voice works and the
 others can hear the Mac mic. The two big risks from the first entry
 (mic routing, Sony blocking emulators) are still unconfirmed.
+
+## 2026-10-27 — Party voice works WITHOUT the emulator (Mac.apk)
+
+The PlayStation App runs natively on Mac.apk (kksimp/Mac.apk, no emulator).
+User confirmed: login, party join, mic (via BlackHole) and hearing the
+others on a PULSE Elite all work. This needed eight fixes to Mac.apk, all
+on the LOCAL branch `fix/getpackagesforuid-host-uid` in
+`~/Documents/Builds/Mac.apk` (not pushed, not in /Applications/Mac.apk.app):
+
+1. 1481723 getPackagesForUid answers the process's kernel uid (startup hang)
+2. 19d3f18 /sys/devices/system/cpu mirror for Java (device-class check)
+3. ccea839 networkSecurityConfigRes + XML text nodes, so TrustKit initialises
+4. c732256 OAuth sign-in in a WebKit window, cookies handed back (Kasada)
+5. 823c28c AIA fetch for leaf-only cert chains (Sony push servers -> party)
+6. 75c7bf7 AAudio INPUT streams capture the mic (was played as output)
+7. 26bb99a mic engine follows the default input device
+8. f715dcb output engine restarts on output device change (headset)
+
+Run it (from the Mac.apk repo, after `runtime/scripts/build.sh` with
+JAVA_HOME=openjdk@21):
+`MACAPK_OAUTH_IN_BROWSER=ca.account.sony.com runtime/build/bin/macapk-runtime --apk ~/Downloads/PlayStation+App_26.10.0_APKPure.apk --orientation portrait`
+
+Gotchas: with the MacBook lid closed the built-in mic delivers zeros.
+When the runtime is launched from Claude Code, macOS charges the mic to
+the Claude Code helper.
+
+**Open:** PRs to kksimp/Mac.apk (user wants them; show texts first);
+a permanent launcher (installed Mac.apk.app is still the old build).
+The emulator-based PSParty app is now only a fallback.
+
+### Update 2026-10-27 (later): installed + pushed
+
+- Private repo: https://github.com/farazfarid/Mac.apk-PSParty (remote `psparty`
+  in ~/Documents/Builds/Mac.apk; `main` = the fix branch). The local checkout
+  was shallow; it is now unshallowed.
+- 9th fix 28f9b14: the per-app stub applies registry env on Dock launches.
+- /Applications/Mac.apk.app is now OUR build (ad-hoc signed, replaced the
+  Developer ID release 1.0.2303). Installed via
+  `MACAPK_FORCE_INSTALL=1 scripts/rebuild_and_run.sh --promote`.
+  An upstream auto-update would replace it with a build without these fixes.
+- The PS App is /Applications/PS-App.app; its registry env holds
+  MACAPK_OAUTH_IN_BROWSER=ca.account.sony.com (installed_apps.json).
+
+### Auto-updater (2026-10-27)
+
+- LaunchAgent `com.farazfarid.macapk-psparty-update`, every 3 h + at login,
+  runs `scripts/psparty_autoupdate.sh` from its own checkout
+  `~/Library/Application Support/Mac.apk-PSParty/src` (LaunchAgents can't
+  read ~/Documents: exit 126). Log: `~/Library/Logs/macapk-psparty-update.log`.
+- Each run: ff to psparty/main, fetch kksimp/Mac.apk, merge, build, install
+  (no window opens), push. Waits while any Mac.apk app runs (install kills
+  them). Conflict/failed build: nothing installed, macOS notification.
+- Last installed commit: `.../Mac.apk-PSParty/installed-commit`.
+- Remove: `scripts/psparty_autoupdate_install.sh --remove`.
+- Tested: up-to-date, waits-while-running, clean merge, conflict detection.
+  NOT yet tested: a real unattended build+install (needs a new upstream).
+- PS App itself is not covered (updates via Get Info > Update from APK, or
+  Aurora Store inside Mac.apk).
+
+## 2026-10-28 — PS Party v2: native launcher on Mac.apk (emulator removed)
+
+- PS Party is now the menu-bar front door: on start it updates Mac.apk
+  (fork, via the updater script), Aurora Store (F-Droid, SHA-256 checked),
+  checks the PS App against Google Play (opens Aurora if newer, waits for
+  the install), then opens the PS App. Notifications + login item.
+- Installed: /Applications/PS Party.app (com.farazfarid.psparty, ad-hoc).
+  Verified live: start sequence ran ("up to date"), PS App opened;
+  harness confirmed Play 26.10.0, F-Droid Aurora 4.8.4, registry reads,
+  running detection.
+- Aurora Store 4.8.4 installed in Mac.apk (/Applications/Aurora-Store.app),
+  hash verified against F-Droid index.
+- Gotcha: Mac.apk apps show pid -1 in LaunchServices; use pgrep. The
+  computer-use tool can't click in Mac.apk windows for the same reason.
+- NOT yet verified: a real update of each kind (none available yet); the
+  Aurora spoof setup (Pixel Tablet + anonymous) is the user's one-time step.
