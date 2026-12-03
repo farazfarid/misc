@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:clickable="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="4.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/image_view" android:padding="@dimen/list_item_drawable_padding" android:layout_width="@dimen/list_item_icon_size" android:layout_height="@dimen/list_item_icon_size" android:src="@drawable/ic_camera_front" android:layout_marginEnd="16.0dp" />
+    <TextView android:textAppearance="@android:style/TextAppearance.DeviceDefault.Medium.Inverse" android:ellipsize="end" android:gravity="center_vertical" android:id="@id/text_view" android:layout_width="match_parent" android:layout_height="match_parent" android:maxLines="1" />
+</LinearLayout>

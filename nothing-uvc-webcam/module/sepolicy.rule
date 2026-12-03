@@ -1,0 +1,4 @@
+allow priv_app device dir { ioctl read getattr lock open watch watch_reads search }
+allow priv_app video_device dir { ioctl read getattr lock open watch watch_reads search }
+allow priv_app video_device chr_file { ioctl read write getattr lock append map open watch watch_reads }
+allow priv_app usb_uvc_enabled_prop file { read getattr map open }

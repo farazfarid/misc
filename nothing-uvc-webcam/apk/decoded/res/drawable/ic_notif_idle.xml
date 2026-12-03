@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list android:oneshot="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:duration="50" android:drawable="@drawable/ic_notif_filled" />
+    <item android:duration="50" android:drawable="@drawable/ic_notif_line_2_filled_09" />
+    <item android:duration="50" android:drawable="@drawable/ic_notif_line_2_filled_08" />
+    <item android:duration="50" android:drawable="@drawable/ic_notif_line_2_filled_07" />
+    <item android:duration="50" android:drawable="@drawable/ic_notif_line_2_filled_06" />
+    <item android:duration="50" android:drawable="@drawable/ic_notif_line_2_filled_05" />
+    <item android:duration="50" android:drawable="@drawable/ic_notif_line_2_filled_04" />
+    <item android:duration="50" android:drawable="@drawable/ic_notif_line_2_filled_03" />
+    <item android:duration="50" android:drawable="@drawable/ic_notif_line_2_filled_02" />
+    <item android:duration="50" android:drawable="@drawable/ic_notif_line_2_filled_01" />
+    <item android:duration="50" android:drawable="@drawable/ic_notif_line" />
+</animation-list>

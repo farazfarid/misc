@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textAppearance="@android:style/TextAppearance.DeviceDefault.DialogWindowTitle" android:padding="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/hq_warning_dialog_title" android:drawableEnd="@drawable/ic_high_quality_warning" android:drawableTint="@android:color/system_error_light" />
+        <TextView android:textAppearance="@android:style/TextAppearance.DeviceDefault.Small" android:textColor="@android:color/system_accent2_700" android:padding="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:text="@string/hq_warning_dialog_content_1" />
+        <TextView android:textAppearance="@android:style/TextAppearance.DeviceDefault.Small" android:textColor="@android:color/system_accent2_700" android:padding="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/hq_warning_dialog_content_2" />
+        <CheckBox android:textAppearance="@android:style/TextAppearance.DeviceDefault.Small" android:id="@id/hq_warning_dont_show_again_checkbox" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:minHeight="48.0dp" android:text="@string/hq_warning_dialog_dont_show_again" android:paddingHorizontal="8.0dp" />
+        <Button android:textColor="@color/high_quality_ack_button" android:layout_gravity="end" android:id="@id/hq_warning_ack_button" android:background="?android:selectableItemBackground" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="@string/hq_warning_dialog_button_ack" android:layout_marginStart="8.0dp" android:layout_marginEnd="8.0dp" />
+    </LinearLayout>
+</ScrollView>

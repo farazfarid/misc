@@ -1,0 +1,6 @@
+id=uvc_webcam
+name=USB Webcam (UVC)
+version=v6
+versionCode=6
+author=Faraz
+description=Aktiviert den USB-Webcam-Modus und bringt die AOSP-App DeviceAsWebcam mit.

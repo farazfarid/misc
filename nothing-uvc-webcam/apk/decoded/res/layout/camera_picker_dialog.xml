@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/selector_container_view" android:background="@drawable/ic_camera_picker_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="16.0dp">
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/camera_selector_view" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </FrameLayout>
+</FrameLayout>

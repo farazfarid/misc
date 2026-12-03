@@ -38,6 +38,9 @@ folder is self-contained:
   your locked Mac and sounds a siren if it's tampered with, unless a
   paired iPhone is nearby. Swift Package, AppKit-based, unbuilt/untested
   (built without macOS access). See `TheftAlert/CLAUDE.md`.
+- `nothing-uvc-webcam/` — Magisk-Modul, das auf dem Nothing Phone (4a) Pro
+  den Android-Modus „Gerät als Webcam“ (UVC) mit der AOSP-App DeviceAsWebcam
+  nachrüstet. See `nothing-uvc-webcam/CLAUDE.md`.
 - `PSParty` — MOVED 2026-10-28 to its own private repo
   `farazfarid/PSParty` (local checkout `~/Documents/Builds/PSParty`), with
   its history. Menu-bar app for PlayStation party voice chat via Mac.apk.
