@@ -71,3 +71,11 @@ Ergebnis per Live-Test (v3 + Live-Policy + Testskript): Mac listet
   OBS) noch nicht ausprobiert.
 - USB-Modus „Webcam“ über den Schalter am Handy (statt `svc usb setFunctions uvc`) mit v6 noch
   einmal von Hand bestätigen.
+
+## 2026-12-03 (spät): funktioniert auch am Arbeits-Mac, Veröffentlichung vorbereitet
+
+- Fabian hat es am Arbeits-Mac getestet: geht.
+- Für öffentlich aufgeräumt: Seriennummer aus den Notizen entfernt, `apk/webcam.keystore` nicht
+  mehr im Repo (`build.sh` erzeugt ihn), `README.md` (englisch) + `LICENSE` (Apache 2.0, wie AOSP).
+- Entwürfe: `docs/medium-guide.md` (englisch), `docs/linkedin-post.md` (deutsch). Links fehlen noch.
+- Offen: eigenes öffentliches Repo (z. B. `farazfarid/nothing-uvc-webcam`) + Release-Zip, nur nach OK.
