@@ -1,0 +1,23 @@
+#!/system/bin/sh
+# usbtools – Kommandozeile fuer Nothing USB Tools (als root ausfuehren)
+M=/data/adb/modules/nothing_usb_tools
+CFG=/data/adb/usbtools/config
+case "$1" in
+  type)   $M/hidtype text "$2" ;;
+  key)    $M/hidtype key "$2" ;;
+  media)  $M/hidtype media "$2" ;;
+  mic)    MODDIR=$M sh $M/mic.sh "$2" "$3" ;;
+  add|del|status) sh $M/usbtool.sh "$@" ;;
+  config) cat $CFG ;;
+  set)    sed -i "s/^$2=.*/$2=$3/" $CFG && grep "^$2=" $CFG ;;
+  log)    cat /data/adb/usbtools/log.txt ;;
+  *) cat <<USAGE
+usbtools type "Text"          Text am Computer tippen
+usbtools key cmd+space        Tastenkuerzel (ctrl, shift, alt, cmd + Taste)
+usbtools media playpause      Medientasten: playpause next prev volup voldown mute
+usbtools mic start|stop|status
+usbtools status               USB-Funktionen anzeigen
+usbtools config | set NAME WERT | log
+USAGE
+  ;;
+esac

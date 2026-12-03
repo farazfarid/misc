@@ -41,6 +41,9 @@ folder is self-contained:
 - `nothing-uvc-webcam/` — Magisk-Modul, das auf dem Nothing Phone (4a) Pro
   den Android-Modus „Gerät als Webcam“ (UVC) mit der AOSP-App DeviceAsWebcam
   nachrüstet. See `nothing-uvc-webcam/CLAUDE.md`.
+- `nothing-usb-tools/` — Magisk-Modul + App: Nothing Phone als USB-Tastatur
+  und USB-Mikrofon am Computer, plus Automatiken (Ladegrenze 80 %).
+  See `nothing-usb-tools/CLAUDE.md`.
 - `PSParty` — MOVED 2026-10-28 to its own private repo
   `farazfarid/PSParty` (local checkout `~/Documents/Builds/PSParty`), with
   its history. Menu-bar app for PlayStation party voice chat via Mac.apk.

@@ -1,0 +1,14 @@
+# Nothing USB Tools – Einstellungen (/data/adb/usbtools/config)
+# 1 = an, 0 = aus. Aenderungen gelten nach spaetestens 3 Sekunden.
+
+# Tastatur automatisch dazuschalten, wenn ein Computer angeschlossen ist
+AUTO_KBD=1
+# Mikrofon automatisch dazuschalten und Ton schicken, wenn ein Computer angeschlossen ist
+AUTO_MIC=1
+# Mikrofon-Quelle: unprocessed (natuerlich, lauter) | camcorder | mic (mit Rauschfilter) | voice
+MIC_SOURCE=unprocessed
+# Beim Anstecken an einen Computer automatisch in den Webcam-Modus wechseln
+# (dann ist ADB aus, bis du den USB-Modus am Handy aenderst)
+AUTO_WEBCAM=0
+# Akku nur bis 80 % laden (Nothing-Ladegrenze, laedt bei 70 % wieder)
+CHARGE_LIMIT=1
